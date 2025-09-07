@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from courseApp.models import Courses
 from courseApp.forms import CourseForm
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.contrib.auth import logout
 
 # Create your views here.
@@ -32,6 +32,7 @@ def updateCourse(request, id):
     return render(request, 'courseApp/updateCourse.html', {'form':form})
 
 @login_required
+@permission_required('courseApp.delete_courses')
 def deleteCourse(request, id):
     course = Courses.objects.get(id=id)
     course.delete()
