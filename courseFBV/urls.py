@@ -16,8 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from courseApp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('courseApp.urls'))
+    path('', include('courseApp.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('logout/', views.logout_view)
 ]
